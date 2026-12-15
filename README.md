@@ -110,7 +110,7 @@ curl -sS http://127.0.0.1:8765/schema
 curl -sS http://127.0.0.1:8765/health
 ```
 
-The server binds to `127.0.0.1` by default. It has no authentication and is meant for local automation, not public hosting. The OpenAPI 3.1 spec is in [openapi-3.1.json](openapi-3.1.json) and the Postman Collection v2.1 is in [postman_collection.json](postman_collection.json). Import the collection, set `baseUrl` to your local server, and send the requests.
+The server binds to `127.0.0.1` by default. It has no authentication and is meant for local automation, not public hosting. The OpenAPI 3.1 spec is in [openapi-3.1.json](openapi-3.1.json) and the Postman Collection v2.1 is in [postman_collection.json](postman_collection.json). Open the public workspace at [postman.com/benthepythondev0/federal-and-sled-grant-pipeline-starter](https://www.postman.com/benthepythondev0/federal-and-sled-grant-pipeline-starter/overview), or import the collection, set `baseUrl` to your local server, and send the requests.
 
 ## Use it in a GitHub Action
 

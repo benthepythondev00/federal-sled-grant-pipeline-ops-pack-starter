@@ -12,6 +12,7 @@
 - Skill: https://raw.githubusercontent.com/benthepythondev00/federal-sled-grant-pipeline-ops-pack-starter/main/SKILL.md
 - OpenAPI 3.1: https://raw.githubusercontent.com/benthepythondev00/federal-sled-grant-pipeline-ops-pack-starter/main/openapi-3.1.json
 - Postman Collection v2.1: https://raw.githubusercontent.com/benthepythondev00/federal-sled-grant-pipeline-ops-pack-starter/main/postman_collection.json
+- Public Postman workspace: https://www.postman.com/benthepythondev0/federal-and-sled-grant-pipeline-starter/overview
 
 ## Files
 
