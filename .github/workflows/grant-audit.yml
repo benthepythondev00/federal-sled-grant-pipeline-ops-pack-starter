@@ -1,0 +1,37 @@
+name: Grant pipeline audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      pipeline_csv:
+        description: Path to the pipeline CSV in this repository
+        required: false
+        default: examples/grants.csv
+      as_of:
+        description: Reference date for deadline flags (YYYY-MM-DD, blank for today)
+        required: false
+        default: ""
+  schedule:
+    - cron: "0 13 * * 1"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Score pipeline
+        env:
+          PIPELINE_CSV: ${{ github.event.inputs.pipeline_csv || 'examples/grants.csv' }}
+          AS_OF: ${{ github.event.inputs.as_of }}
+        run: |
+          mkdir -p reports
+          ARGS=""
+          if [ -n "$AS_OF" ]; then ARGS="--as-of $AS_OF"; fi
+          python3 grant_pipeline.py "$PIPELINE_CSV" $ARGS --csv reports/audit.csv --md reports/summary.md --json reports/audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grant-pipeline-audit
+          path: reports/

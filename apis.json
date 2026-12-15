@@ -1,0 +1,58 @@
+{
+  "aid": "benthepythondev:federal-sled-grant-pipeline-ops-pack",
+  "name": "Federal and SLED Grant Pipeline API",
+  "description": "Local read-only HTTP API and zero-dependency Python CLI that validates a Federal and SLED grant pipeline CSV, weights award ceilings by eligibility fit, and sorts deadlines into overdue, 7, 30, 60 and 90 day buckets. The open-source starter for the Federal and SLED Grant Pipeline Ops Pack.",
+  "url": "https://raw.githubusercontent.com/benthepythondev00/federal-sled-grant-pipeline-ops-pack-starter/main/apis.json",
+  "created": "2026-12-15",
+  "modified": "2026-12-15",
+  "specificationVersion": "0.19",
+  "tags": [
+    "Grants",
+    "GovTech",
+    "SLED",
+    "Grant Pipeline",
+    "Nonprofit",
+    "Python",
+    "OpenAPI",
+    "n8n"
+  ],
+  "apis": [
+    {
+      "aid": "benthepythondev:federal-sled-grant-pipeline-ops-pack",
+      "name": "Federal and SLED Grant Pipeline API",
+      "description": "Serves scored grant opportunities from a local CSV: eligibility fit weight, weighted award ceiling, days to deadline, deadline bucket, update staleness and flags. Routes: /grants, /grants/{grant_id}, /summary, /schema, /health.",
+      "humanURL": "https://benthepythondev.gumroad.com/l/cjbfx",
+      "baseURL": "http://127.0.0.1:8765",
+      "tags": [
+        "Grants",
+        "GovTech",
+        "SLED",
+        "Grant Pipeline",
+        "Local API",
+        "Python"
+      ],
+      "properties": [
+        {
+          "type": "OpenAPI",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/federal-sled-grant-pipeline-ops-pack-starter/main/openapi-3.1.json"
+        },
+        {
+          "type": "Documentation",
+          "url": "https://benthepythondev00.github.io/federal-sled-grant-pipeline-ops-pack/"
+        },
+        {
+          "type": "GitHub",
+          "url": "https://github.com/benthepythondev00/federal-sled-grant-pipeline-ops-pack-starter"
+        },
+        {
+          "type": "Postman",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/federal-sled-grant-pipeline-ops-pack-starter/main/postman_collection.json"
+        },
+        {
+          "type": "AI Skill",
+          "url": "https://raw.githubusercontent.com/benthepythondev00/federal-sled-grant-pipeline-ops-pack-starter/main/SKILL.md"
+        }
+      ]
+    }
+  ]
+}

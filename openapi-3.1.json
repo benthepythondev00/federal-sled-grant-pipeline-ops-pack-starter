@@ -1,0 +1,385 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Federal and SLED Grant Pipeline API",
+    "version": "1.0.0",
+    "description": "Local read-only HTTP API served by grant_pipeline.py serve. Returns scored Federal and SLED grant opportunities with eligibility fit weight, weighted award ceiling, days to deadline, deadline bucket, staleness flags and a pipeline summary. Zero dependencies. Start it with: python3 grant_pipeline.py serve examples/grants.csv --port 8765",
+    "license": {
+      "name": "MIT",
+      "identifier": "MIT"
+    },
+    "contact": {
+      "name": "benthepythondev",
+      "url": "https://benthepythondev.gumroad.com/l/cjbfx"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8765",
+      "description": "Local server started by grant_pipeline.py serve"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Grants",
+      "description": "Scored pipeline rows"
+    },
+    {
+      "name": "Summary",
+      "description": "Aggregate pipeline metrics"
+    },
+    {
+      "name": "Schema",
+      "description": "Input CSV schema"
+    },
+    {
+      "name": "Health",
+      "description": "Server status"
+    }
+  ],
+  "paths": {
+    "/grants": {
+      "get": {
+        "operationId": "listGrants",
+        "tags": [
+          "Grants"
+        ],
+        "summary": "List every scored grant opportunity",
+        "description": "Returns all rows from the CSV with fit weight, weighted award, days to deadline, deadline bucket, days since update and flags.",
+        "responses": {
+          "200": {
+            "description": "Scored pipeline rows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "count",
+                    "grants"
+                  ],
+                  "properties": {
+                    "count": {
+                      "type": "integer"
+                    },
+                    "grants": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ScoredGrant"
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "count": 1,
+                  "grants": [
+                    {
+                      "grant_id": "FSG-1001",
+                      "opportunity_title": "Rural Broadband Planning Grant",
+                      "agency_level": "Federal (Sample Agency A)",
+                      "award_ceiling_usd": 1250000.0,
+                      "deadline_date": "2026-12-10",
+                      "eligibility_fit": "HIGH",
+                      "stage": "drafting",
+                      "owner": "A. Rivera",
+                      "last_updated": "2026-12-12",
+                      "fit_weight": 1.0,
+                      "weighted_award_usd": 1250000.0,
+                      "days_to_deadline": -5,
+                      "deadline_bucket": "overdue",
+                      "days_since_update": 3,
+                      "flags": "overdue"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/grants/{grant_id}": {
+      "get": {
+        "operationId": "getGrant",
+        "tags": [
+          "Grants"
+        ],
+        "summary": "Get one scored grant opportunity by id",
+        "parameters": [
+          {
+            "name": "grant_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Unique grant_id from the CSV."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One scored opportunity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScoredGrant"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Grant id not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/summary": {
+      "get": {
+        "operationId": "getSummary",
+        "tags": [
+          "Summary"
+        ],
+        "summary": "Get aggregate pipeline metrics",
+        "responses": {
+          "200": {
+            "description": "Pipeline summary",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Summary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/schema": {
+      "get": {
+        "operationId": "getSchema",
+        "tags": [
+          "Schema"
+        ],
+        "summary": "Get the input CSV schema",
+        "responses": {
+          "200": {
+            "description": "Input schema",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "tags": [
+          "Health"
+        ],
+        "summary": "Server health check",
+        "responses": {
+          "200": {
+            "description": "Server is up",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "status"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "status": "ok"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ScoredGrant": {
+        "type": "object",
+        "required": [
+          "grant_id",
+          "opportunity_title",
+          "agency_level",
+          "award_ceiling_usd",
+          "deadline_date",
+          "eligibility_fit",
+          "fit_weight",
+          "weighted_award_usd",
+          "days_to_deadline",
+          "deadline_bucket",
+          "days_since_update",
+          "flags"
+        ],
+        "properties": {
+          "grant_id": {
+            "type": "string"
+          },
+          "opportunity_title": {
+            "type": "string"
+          },
+          "agency_level": {
+            "type": "string"
+          },
+          "award_ceiling_usd": {
+            "type": "number"
+          },
+          "deadline_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "eligibility_fit": {
+            "type": "string"
+          },
+          "stage": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "last_updated": {
+            "type": "string"
+          },
+          "fit_weight": {
+            "type": "number"
+          },
+          "weighted_award_usd": {
+            "type": "number"
+          },
+          "days_to_deadline": {
+            "type": "integer"
+          },
+          "deadline_bucket": {
+            "type": "string",
+            "enum": [
+              "overdue",
+              "due_7",
+              "due_30",
+              "due_60",
+              "due_90",
+              "later"
+            ]
+          },
+          "days_since_update": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "flags": {
+            "type": "string"
+          }
+        }
+      },
+      "Summary": {
+        "type": "object",
+        "required": [
+          "opportunities",
+          "total_award_ceiling_usd",
+          "weighted_pipeline_usd",
+          "overdue_count",
+          "overdue_award_ceiling_usd",
+          "due_7_count",
+          "due_30_count",
+          "due_60_count",
+          "due_90_count",
+          "later_count",
+          "by_fit",
+          "by_agency_level",
+          "by_stage",
+          "flags",
+          "as_of"
+        ],
+        "properties": {
+          "opportunities": {
+            "type": "integer"
+          },
+          "total_award_ceiling_usd": {
+            "type": "number"
+          },
+          "weighted_pipeline_usd": {
+            "type": "number"
+          },
+          "overdue_count": {
+            "type": "integer"
+          },
+          "overdue_award_ceiling_usd": {
+            "type": "number"
+          },
+          "due_7_count": {
+            "type": "integer"
+          },
+          "due_30_count": {
+            "type": "integer"
+          },
+          "due_60_count": {
+            "type": "integer"
+          },
+          "due_90_count": {
+            "type": "integer"
+          },
+          "later_count": {
+            "type": "integer"
+          },
+          "by_fit": {
+            "type": "object"
+          },
+          "by_agency_level": {
+            "type": "object"
+          },
+          "by_stage": {
+            "type": "object"
+          },
+          "flags": {
+            "type": "object"
+          },
+          "stale_days": {
+            "type": "integer"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "grant_id": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

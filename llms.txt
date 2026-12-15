@@ -1,0 +1,53 @@
+# Federal and SLED Grant Pipeline CLI
+
+> Zero-dependency Python CLI and local JSON API that validates a Federal and SLED grant pipeline CSV, weights award ceilings by eligibility fit, and sorts deadlines into overdue, 7, 30, 60 and 90 day buckets, with an enriched CSV and Markdown summary.
+
+## Quick facts
+
+- Repository: https://github.com/benthepythondev00/federal-sled-grant-pipeline-ops-pack-starter
+- License: MIT
+- Runtime: Python 3.9+, standard library only
+- Landing page: https://benthepythondev00.github.io/federal-sled-grant-pipeline-ops-pack/
+- Paid pack: https://benthepythondev.gumroad.com/l/cjbfx ($89 one time, 60-day money-back guarantee)
+- Skill: https://raw.githubusercontent.com/benthepythondev00/federal-sled-grant-pipeline-ops-pack-starter/main/SKILL.md
+- OpenAPI 3.1: https://raw.githubusercontent.com/benthepythondev00/federal-sled-grant-pipeline-ops-pack-starter/main/openapi-3.1.json
+- Postman Collection v2.1: https://raw.githubusercontent.com/benthepythondev00/federal-sled-grant-pipeline-ops-pack-starter/main/postman_collection.json
+
+## Files
+
+- grant_pipeline.py: CLI, scoring engine and local HTTP API
+- examples/grants.csv: 12 fictional sample opportunities covering every stage and fit
+- tests/test_grant_pipeline.py: unit, CLI, API and asset tests
+- openapi-3.1.json: OpenAPI 3.1 spec for the local API
+- postman_collection.json: Postman Collection v2.1 for the local API
+- context7.json: Context7 docs configuration
+- apis.json: APIs.io manifest
+- .github/workflows/ci.yml: unit tests on Python 3.9 to 3.12
+- .github/workflows/grant-audit.yml: scheduled or manual pipeline audit with artifact upload
+
+## Input columns
+
+Required: grant_id, opportunity_title, agency_level, award_ceiling_usd, deadline_date, eligibility_fit
+Optional: stage, owner, last_updated
+
+## Output columns
+
+fit_weight, weighted_award_usd, days_to_deadline, deadline_bucket, days_since_update, flags
+
+## Flags
+
+overdue, due_7, due_30, missing_amount, unknown_eligibility_fit, unknown_stage, stale_update
+
+## Commands
+
+python3 grant_pipeline.py examples/grants.csv --as-of 2026-12-15 --csv reports/audit.csv --md reports/summary.md
+
+python3 grant_pipeline.py serve examples/grants.csv --port 8765 --as-of 2026-12-15
+
+## Local API routes
+
+GET /grants, GET /grants/{grant_id}, GET /summary, GET /schema, GET /health
+
+## Limits
+
+Computes from data supplied by the user. Does not search Grants.gov or state portals, verify eligibility or submit applications, and does not give legal or financial advice. Sample rows are fictional.

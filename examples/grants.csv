@@ -1,0 +1,13 @@
+grant_id,opportunity_title,agency_level,award_ceiling_usd,deadline_date,eligibility_fit,stage,owner,last_updated
+FSG-1001,Rural Broadband Planning Grant,Federal (Sample Agency A),1250000,2026-12-10,HIGH,drafting,A. Rivera,2026-12-12
+FSG-1002,Community Resilience Microgrant,State (Sample State),250000,2026-12-19,HIGH,submitted,J. Chen,2026-12-14
+FSG-1003,Municipal Cybersecurity Training Fund,Local (Sample City),180000,2026-12-30,MEDIUM,qualify,M. Patel,2026-11-20
+FSG-1004,STEM Lab Equipment Modernization,State (Sample State),500000,2027-01-12,HIGH,drafting,A. Rivera,2026-12-13
+FSG-1005,Wildfire Fuels Reduction Study,Federal (Sample Agency B),750000,2027-01-28,MEDIUM,prospect,,2026-12-01
+FSG-1006,Transit Accessibility Upgrade Grant,Federal (Sample Agency C),2000000,2027-02-05,LOW,prospect,L. Gomez,2026-12-01
+FSG-1007,Workforce Credential Scholarship Fund,State (Sample State),350000,2027-03-01,HIGH,drafting,J. Chen,2026-12-10
+FSG-1008,Water System Leak Detection Pilot,Local (Sample County),420000,2027-04-15,MEDIUM,qualify,M. Patel,2026-11-15
+FSG-1009,Library Digital Literacy Program,Local (Sample City),95000,2027-05-20,LOW,prospect,L. Gomez,2026-12-14
+FSG-1010,Agricultural Soil Health Initiative,Federal (Sample Agency D),900000,2027-02-20,MEDIUM,internal_review,A. Rivera,2026-12-12
+FSG-1011,Coastal Flood Mapping Update,State (Sample State),300000,2027-06-30,HIGH,awarded,J. Chen,2026-10-01
+FSG-1012,Regional Broadband Adoption Survey,Federal (Sample Agency A),600000,2027-01-05,LOW,prospect,L. Gomez,2026-12-09
