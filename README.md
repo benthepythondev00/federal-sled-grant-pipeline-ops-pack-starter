@@ -1,12 +1,12 @@
 # Federal and SLED Grant Pipeline CLI
 
-Validate and score a Federal and SLED grant pipeline CSV in one command. `grant_pipeline.py` is a zero-dependency Python 3.9+ CLI that checks every row, weights award ceilings by eligibility fit, sorts deadlines into overdue and 7, 30, 60 and 90 day buckets, flags stale records, and writes an enriched CSV, a Markdown summary or JSON. A local read-only HTTP API (`serve`) exposes the same scored rows for n8n, Postman or any script.
+Validate and score a Federal and SLED grant pipeline CSV in one command. `grant_pipeline.py` is a zero-dependency Python 3.10+ CLI that checks every row, weights award ceilings by eligibility fit, sorts deadlines into overdue and 7, 30, 60 and 90 day buckets, flags stale records, and writes an enriched CSV, a Markdown summary or JSON. A local read-only HTTP API (`serve`) exposes the same scored rows for n8n, Postman or any script.
 
 This is the free MIT starter for the [Federal & SLED Grant Pipeline Ops Pack](https://benthepythondev.gumroad.com/l/cjbfx?utm_source=github&utm_medium=oss_starter&utm_campaign=federal-sled-grant-pipeline-pack). The CLI covers validation, deadline triage and fit-weighted pipeline value for free. The paid pack adds the 500-row sample dataset, an importable 3-node n8n workflow, a Notion dashboard blueprint, an ROI calculator CSV and a quickstart setup file.
 
 ## Why use it
 
-- **One command, no dependencies.** Python 3.9+ standard library only. No pip install, no account, no API key.
+- **One command, no dependencies.** Python 3.10+ standard library only. No pip install, no account, no API key.
 - **Fit-weighted pipeline value.** HIGH counts as 1.0, MEDIUM as 0.5 and LOW as 0.2, so a $2,000,000 low-fit opportunity does not dominate a $250,000 high-fit one.
 - **Deadline buckets tied to a reference date.** Use `--as-of` to reproduce the same overdue, 7, 30, 60 and 90 day counts on any day or in CI.
 - **Clean data before totals.** Duplicate IDs, bad dates, missing titles and negative numbers stop the run with the CSV line number before any output file is written. A blank award ceiling is treated as 0 and flagged instead of invented.

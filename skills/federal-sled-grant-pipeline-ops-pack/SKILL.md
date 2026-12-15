@@ -15,7 +15,7 @@ Not for: searching Grants.gov or state portals, verifying eligibility or legal r
 
 ## Run it
 
-Requires Python 3.9 or newer. No packages to install.
+Requires Python 3.10 or newer. No packages to install.
 
 ```bash
 git clone https://github.com/benthepythondev00/federal-sled-grant-pipeline-ops-pack-starter.git

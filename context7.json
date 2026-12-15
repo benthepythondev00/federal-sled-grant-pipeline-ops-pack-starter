@@ -3,7 +3,7 @@
   "projectTitle": "Federal and SLED Grant Pipeline CLI",
   "description": "Zero-dependency Python CLI and local JSON API that validates a Federal and SLED grant pipeline CSV, weights award ceilings by eligibility fit, and sorts deadlines into overdue, 7, 30, 60 and 90 day buckets.",
   "rules": [
-    "Run python3 grant_pipeline.py <grants.csv> --csv reports/audit.csv --md reports/summary.md. Python 3.9+ and the standard library only.",
+    "Run python3 grant_pipeline.py <grants.csv> --csv reports/audit.csv --md reports/summary.md. Python 3.10+ and the standard library only.",
     "Required input columns are grant_id, opportunity_title, agency_level, award_ceiling_usd, deadline_date and eligibility_fit. stage, owner and last_updated are optional.",
     "fit_weight is HIGH 1.0, MEDIUM 0.5, LOW 0.2 and 0 for an unknown fit. weighted_award_usd = award_ceiling_usd * fit_weight.",
     "Deadline buckets are overdue (< 0 days), due_7 (0 to 7), due_30 (8 to 30), due_60 (31 to 60), due_90 (61 to 90) and later (> 90) relative to --as-of.",

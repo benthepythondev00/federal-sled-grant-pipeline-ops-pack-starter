@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate and score a Federal and SLED grant pipeline CSV.
 
-Zero dependencies. Python 3.9+ standard library only.
+Zero dependencies. Python 3.10+ standard library only.
 
 Reads a grant opportunity CSV, validates every row, computes eligibility-fit
 weighted pipeline value and deadline buckets, then writes an enriched CSV, a
